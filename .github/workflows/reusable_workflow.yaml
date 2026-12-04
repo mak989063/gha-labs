@@ -1,0 +1,15 @@
+name: reusable-workflow-check
+
+on:
+ workflow_call:
+   inputs:
+     username: 
+       required: true
+       type: string
+
+jobs:
+  greeting:
+    runs-on: ubuntu-latest
+    steps:
+      - name: greetings
+        run: echo "Hello, ${{ inputs.username }}"
