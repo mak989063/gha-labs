@@ -5,7 +5,7 @@ on:
 
 jobs:
   learn-calling-remote-workflow:
-    uses: ./.github/reusable_workflow.yaml
+    uses: ./.github/workflows/reusable_workflow.yaml
     with:
       username: Mani
     
