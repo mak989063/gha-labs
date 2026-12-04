@@ -1,10 +1,8 @@
 name: learn-run-number
-
 on:
   push:
     branches:
       - main
-
 jobs:
   learn-run-number:
     runs-on: ubuntu-latest
