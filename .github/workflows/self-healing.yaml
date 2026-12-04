@@ -13,7 +13,8 @@ jobs:
         run: |
          echo "deploying application"
          sleep 5
-         echo "deployment success"
+         echo "deployment failed"
+         exit 1
       - name: rollback only if there is failure
         if: failure() 
         run: | 
