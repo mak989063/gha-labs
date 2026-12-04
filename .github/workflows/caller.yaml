@@ -1,0 +1,11 @@
+name: caller-workflow
+on: 
+ push:
+   branches: main
+
+jobs:
+  learn-calling-remote-workflow:
+    uses: ./.github/reusable_workflow.yaml
+    with:
+      username: Mani
+    
