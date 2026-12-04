@@ -1,0 +1,25 @@
+name: Self Healing
+
+on: 
+ push:
+   branches:
+     - main
+
+jobs:
+  self-healing-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: deploy app 
+        run: |
+         echo "deploying application"
+         sleep 5
+         echo "deployment failed"
+         exit 1
+      - name: rollback only if there is failure
+        if: failure() 
+        run: | 
+          echo "Deployment Failed - Rollback Triggered"
+          echo "Rollback finished"
+           
+        
+  
