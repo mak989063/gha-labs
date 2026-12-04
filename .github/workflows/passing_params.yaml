@@ -1,0 +1,16 @@
+name: passing-parameters
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  passing-params:
+    runs-on: ubuntu-latest
+    steps:
+      - name: my-first-step
+        run: echo "my_version=2.5.1" >> "$GITHUB_ENV"
+
+      - name: Use variable
+        run: echo "my version is $my_version"
