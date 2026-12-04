@@ -14,3 +14,6 @@ jobs:
 
       - name: Use variable
         run: echo "my version is $my_version"
+
+      - name: List GITHUB_ENV
+        run: cat $GITHUB_ENV
