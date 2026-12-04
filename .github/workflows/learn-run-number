@@ -4,13 +4,15 @@ on:
   push:
     branches:
       - main
+
 jobs:
   learn-run-number:
     runs-on: ubuntu-latest
     steps:
       - name: generate and store a number
-        run: | 
-            echo "Git Run Number - ${{ github.run.number }}"
-            DYNAMIC_VERSION = "v2.0.0-${{ github.run.number }}" >> $GITHUB_ENV
+        run: |
+          echo "Git Run Number - ${{ github.run_number }}"
+          echo "DYNAMIC_VERSION=v2.0.${{ github.run_number }}" >> "$GITHUB_ENV"
+
       - name: Find my version
         run: echo "my release version is $DYNAMIC_VERSION"
