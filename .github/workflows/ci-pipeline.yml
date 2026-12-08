@@ -1,3 +1,4 @@
+
 name: CI Pipeline
 
 on:
@@ -16,8 +17,8 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Check out repository
+      - name: Checkout repository
         uses: actions/checkout@v3
 
       - name: Run CI command
-        run: echo "Running CI on branch: ${{ github.ref }}"
+        run: echo "CI Pipeline executed successfully for branch ${{ github.ref }}"
