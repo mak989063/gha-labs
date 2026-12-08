@@ -1,0 +1,27 @@
+
+name: Multi-Environment Deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Select deployment environment"
+        required: true
+        default: dev
+        type: choice
+        options:
+          - dev
+          - staging
+          - prod
+
+jobs:
+  deploy:
+    name: Deploy to Selected Environment
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display deployment environment
+        run: |
+          echo "Starting deployment..."
+          echo "Deploying application to ${{ inputs.environment }} environment"
+          echo "Deployment to ${{ inputs.environment }} completed successfully."
